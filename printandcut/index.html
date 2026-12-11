@@ -4,229 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Print &amp; Cut · Personalizirani pokloni, graviranje i 3D print</title>
+<title>Print &amp; Cut · Personalizirani pokloni</title>
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--plum:#5b2a6e;--plum2:#7a3d8f;--blush:#f3d6d3;--blush2:#f9e9e6;--cream:#fdf8f4;--ink:#2b2230;--mut:#7b6f80;--gold:#c8a46a}
+:root{--bg:#faf6f1;--ink:#1f1a1d;--mut:#7d7378;--plum:#5b2a6e;--line:#e9e1da}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.demo{background:var(--plum);color:#fff;text-align:center;font-size:13px;padding:8px 12px;letter-spacing:.02em}
-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 6vw;background:rgba(253,248,244,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(91,42,110,.08)}
-nav .brand{display:flex;align-items:center;gap:10px;font-family:Allura,cursive;font-size:30px;color:var(--plum)}
-nav img{width:42px;height:42px;border-radius:50%}
-nav .links{display:flex;gap:26px;font-size:14px;font-weight:500}
-nav .links a:hover{color:var(--plum)}
-.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s}
-.btn.p{background:var(--plum);color:#fff;box-shadow:0 10px 30px -10px rgba(91,42,110,.6)}
-.btn.p:hover{background:var(--plum2);transform:translateY(-2px)}
-.btn.o{border:1.5px solid var(--plum);color:var(--plum)}
-.btn.o:hover{background:var(--plum);color:#fff}
-.hero{position:relative;min-height:88vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:60px 6vw}
-.wc{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;z-index:-1}
-.hero .wc1{width:520px;height:420px;background:var(--blush);right:4vw;top:8%}
-.hero .wc2{width:300px;height:300px;background:#ead7f0;left:-80px;bottom:0}
-.kick{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum2);font-weight:600}
-h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(40px,6vw,74px);line-height:1.05;margin:18px 0}
-h1 em{font-family:Allura,cursive;font-style:normal;color:var(--plum);font-size:1.25em}
-.hero p.lead{font-size:18px;color:var(--mut);max-width:520px;margin-bottom:32px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.logo-wrap{position:relative;display:grid;place-items:center}
-.logo-wrap img{width:min(420px,80vw);border-radius:50%;box-shadow:0 40px 80px -30px rgba(91,42,110,.45);animation:float 6s ease-in-out infinite}
-.ring{position:absolute;width:min(500px,92vw);aspect-ratio:1;border:1px dashed rgba(91,42,110,.25);border-radius:50%;animation:spin 40s linear infinite}
-.tag{position:absolute;background:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.2);display:flex;gap:8px;align-items:center}
-.tag.t1{top:12%;left:2%}.tag.t2{bottom:14%;right:0}.tag.t3{bottom:2%;left:12%}
-@keyframes float{50%{transform:translateY(-14px)}}@keyframes spin{to{transform:rotate(360deg)}}
-section{padding:100px 6vw}
-.head{text-align:center;max-width:640px;margin:0 auto 56px}
-h2{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.15;margin-top:10px}
-h2 em{font-family:Allura,cursive;font-style:normal;color:var(--plum);font-size:1.3em}
-.head p{color:var(--mut);margin-top:12px}
-.serv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:#fff;border-radius:24px;padding:34px 26px;box-shadow:0 20px 50px -30px rgba(91,42,110,.35);transition:.3s;border:1px solid rgba(91,42,110,.06)}
-.card:hover{transform:translateY(-8px)}
-.ic{width:58px;height:58px;border-radius:18px;background:var(--blush2);display:grid;place-items:center;margin-bottom:18px}
-.ic svg{width:28px;height:28px;stroke:var(--plum);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-family:"Playfair Display",serif;font-weight:500;font-size:22px;margin-bottom:6px}
-.card p{font-size:14.5px;color:var(--mut)}
-.gal-bg{background:linear-gradient(180deg,var(--cream),var(--blush2))}
-.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
-.tabs button{border:1.5px solid rgba(91,42,110,.2);background:#fff;padding:9px 20px;border-radius:999px;font:500 14px Inter;cursor:pointer;color:var(--ink);transition:.2s}
-.tabs button.on,.tabs button:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
-.grid{columns:4 240px;column-gap:18px}
-.item{break-inside:avoid;margin-bottom:18px;border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:.3s}
-.item:hover{transform:scale(1.02)}
-.ph{display:grid;place-items:center;text-align:center;padding:20px;color:var(--plum)}
-.ph svg{width:64px;height:64px;stroke:var(--plum);fill:none;stroke-width:1.3;opacity:.8}
-.ph b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:18px;margin-top:12px}
-.ph small{display:block;font-size:12px;color:var(--mut);margin-top:4px}
-.item.hide{display:none}
-.item img{width:100%;display:block}
-.item .cap{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:7px 12px;border-radius:12px;font-size:13px;font-weight:600;color:var(--plum);opacity:0;transform:translateY(6px);transition:.3s}
-.item:hover .cap{opacity:1;transform:none}
-#lb{position:fixed;inset:0;background:rgba(30,15,35,.88);z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
-#lb.on{display:grid}#lb img{max-width:92vw;max-height:80vh;border-radius:16px}#lb p{color:#fff;text-align:center;margin-top:12px;font-family:"Playfair Display",serif;font-size:20px}
-@media(max-width:900px){.item .cap{opacity:1;transform:none;font-size:11px;padding:5px 8px}}
-.note{text-align:center;font-size:13px;color:var(--mut);margin-top:20px;font-style:italic}
-.occ{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.oc{position:relative;border-radius:24px;padding:40px 28px;min-height:170px;overflow:hidden;color:#fff;transition:.3s}
-.oc:hover{transform:translateY(-6px)}
-.oc h3{font-family:Allura,cursive;font-weight:400;font-size:44px;line-height:1}
-.oc p{font-size:14px;opacity:.9;margin-top:8px;max-width:240px}
-.oc span{position:absolute;right:20px;bottom:10px;font-size:64px;opacity:.25}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
-.step{text-align:center;padding:20px}
-.step .n{width:74px;height:74px;margin:0 auto 18px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:30px;color:var(--plum);box-shadow:0 14px 30px -14px rgba(91,42,110,.5);border:1px solid var(--blush)}
-.step h3{font-family:"Playfair Display",serif;font-weight:500;font-size:22px}
-.step p{color:var(--mut);font-size:15px;margin-top:6px}
-.form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start;background:#fff;border-radius:32px;padding:56px;box-shadow:0 40px 80px -50px rgba(91,42,110,.5)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-form .full{grid-column:1/-1}
-label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:6px}
-input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid #eadfe5;border-radius:14px;font:15px Inter;background:var(--cream);color:var(--ink);transition:.2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--plum2);background:#fff}
-textarea{min-height:110px;resize:vertical}
-.ok{display:none;grid-column:1/-1;background:var(--blush2);border-radius:16px;padding:20px;text-align:center;color:var(--plum);font-weight:600}
-.side h2{text-align:left}
-.side p{color:var(--mut);margin:14px 0 26px}
-.ct{display:flex;flex-direction:column;gap:12px}
-.ct a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:var(--cream);font-weight:500;transition:.2s}
-.ct a:hover{background:var(--blush2)}
-.ct svg{width:22px;height:22px;stroke:var(--plum);fill:none;stroke-width:1.7}
-footer{text-align:center;padding:60px 6vw 90px;background:var(--plum);color:#f3e7f6}
-footer img{width:90px;border-radius:50%;margin-bottom:12px}
-footer .sl{font-family:Allura,cursive;font-size:34px;color:#fff}
-footer small{display:block;opacity:.7;margin-top:18px;font-size:12px}
-.float{position:fixed;right:18px;bottom:18px;z-index:60;display:none}
-.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300}
+.demo{font-size:12px;text-align:center;padding:7px;color:var(--mut);border-bottom:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
+header .b{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.02em}
+header img{width:44px;height:44px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:15px 28px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--plum)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:6vh 6vw 10vh}
+h1{font-size:clamp(46px,7vw,104px);line-height:.98;letter-spacing:-.03em}
+h1 em{color:var(--plum)}
+.hero p{color:var(--mut);font-size:18px;line-height:1.6;max-width:430px;margin:28px 0 36px}
+.stack{position:relative;height:min(620px,120vw)}
+.stack img{position:absolute;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -25px rgba(40,20,30,.35)}
+.s1{width:58%;aspect-ratio:4/5;left:0;top:6%;transform:rotate(-4deg)}
+.s2{width:52%;aspect-ratio:4/5;right:0;top:0;transform:rotate(3deg)}
+.s3{width:48%;aspect-ratio:1;left:28%;bottom:0;transform:rotate(-1deg)}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:m 30s linear infinite;font-size:28px}
+.marq span{margin:0 28px;color:var(--mut)}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:14vh 6vw}
+.t{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+h2{font-size:clamp(36px,5vw,68px);line-height:1;letter-spacing:-.02em}
+h2 em{color:var(--plum)}
+.t p{color:var(--mut);max-width:360px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid figure{overflow:hidden;border-radius:4px}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{font-size:13px;color:var(--mut);padding:10px 2px 4px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.steps div{padding:36px 30px 0 0}
+.steps b{font-family:Fraunces,serif;font-weight:300;font-size:56px;color:var(--plum);display:block;line-height:1}
+.steps h3{font-weight:500;font-size:19px;margin:18px 0 8px}
+.steps p{color:var(--mut);line-height:1.6}
+.cta{text-align:center;background:var(--ink);color:#fff;border-radius:28px;margin:0 4vw 6vh;padding:16vh 6vw}
+.cta h2{font-size:clamp(44px,7vw,96px)}
+.cta h2 em{color:#d9b8e3}
+.cta p{color:#b9adb3;margin:22px 0 40px;font-size:18px}
+.cta .btn{background:#fff;color:var(--ink)}
+.cta .btn:hover{background:#d9b8e3}
+footer{display:flex;justify-content:space-between;padding:30px 6vw 50px;color:var(--mut);font-size:13px;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:900px){
- nav .links{display:none}
- .hero{grid-template-columns:1fr;text-align:center;padding-top:30px;min-height:auto}
- .hero p.lead{margin:0 auto 28px}.cta{justify-content:center}
- .logo-wrap{order:-1}.logo-wrap img{width:260px}.ring{width:320px}
- .tag{font-size:11px;padding:7px 11px}.tag.t1{top:4%;left:0}.tag.t2{bottom:-4%;right:0}.tag.t3{bottom:-4%;left:0}
- nav .btn{display:none}.grid{columns:2;column-gap:12px}.item{margin-bottom:12px}.ph svg{width:44px;height:44px}.ph b{font-size:15px}
- .serv{grid-template-columns:1fr 1fr}.occ{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
- .form-wrap{grid-template-columns:1fr;padding:30px 22px}
- form{grid-template-columns:1fr}
- section{padding:70px 5vw}
- .float{display:block}
- .oc h3{font-size:34px}.oc{padding:28px 20px;min-height:140px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;padding-top:3vh}
+ .hero p{font-size:16px}
+ .stack{height:96vw;margin-top:10px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .steps{grid-template-columns:1fr}
+ .steps div{padding:30px 0 0}
+ section{padding:10vh 6vw}
+ .marq div{font-size:22px}
+ .cta{border-radius:20px;padding:12vh 7vw}
 }
 </style>
 </head>
 <body>
-<div class="demo">✨ Probna verzija stranice · izradio WebSupport za Print &amp; Cut</div>
-<nav>
- <a href="#" class="brand"><img src="logo.png" alt="Print &amp; Cut logo">Print &amp; Cut</a>
- <div class="links"><a href="#usluge">Usluge</a><a href="#galerija">Galerija</a><a href="#prilike">Prilike</a><a href="#narudzba">Kako naručiti</a></div>
- <a href="#upit" class="btn p" style="padding:10px 20px;font-size:14px">Pošalji upit</a>
-</nav>
-
-<header class="hero">
- <div class="wc wc1"></div><div class="wc wc2"></div>
- <div class="rv">
-  <div class="kick">Personalizirano · Kreativno · S ljubavlju</div>
-  <h1>Pokloni koji pričaju <em>vašu priču</em></h1>
-  <p class="lead">Personalizirani print, rezanje, graviranje i 3D print. Svaki komad izrađen ručno, samo za vas i vaše drage.</p>
-  <div class="cta"><a href="#galerija" class="btn p">Pogledaj proizvode</a><a href="#upit" class="btn o">Pošalji upit</a></div>
- </div>
- <div class="logo-wrap rv">
-  <div class="ring"></div>
-  <img src="logo.png" alt="Print &amp; Cut">
-  <div class="tag t1">🎁 Unikatni pokloni</div>
-  <div class="tag t2">✍️ Vaše ime, vaš tekst</div>
-  <div class="tag t3">🖨️ 3D print</div>
- </div>
+<div class="demo">Probna verzija · izradio WebSupport</div>
+<header>
+ <a class="b" href="#"><img src="logo.png" alt="Print &amp; Cut">Print &amp; Cut</a>
+ <a class="btn sm" href="https://ig.me/m/bozanovic.katarina" target="_blank">Naruči</a>
 </header>
 
-<section id="usluge">
- <div class="head rv"><div class="kick">Što radimo</div><h2>Od ideje do <em>poklona</em></h2><p>Četiri tehnike, bezbroj mogućnosti. Recite nam što zamišljate, mi ćemo to izraditi.</p></div>
- <div class="serv">
-  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></div><h3>Print</h3><p>Okviri s imenima i posvetama, printovi za torte, etikete za boce i svijeće.</p></div>
-  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div><h3>Rezanje</h3><p>Toppersi za torte s imenom, natpisi i dekoracije za svaku proslavu.</p></div>
-  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div><h3>Graviranje</h3><p>Drvene kuglice, ukrasi i kutije s porukom. Uspomene koje traju.</p></div>
-  <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg></div><h3>3D print</h3><p>Lampe, figurice i unikatni predmeti po vašoj želji.</p></div>
+<div class="hero">
+ <div class="rv">
+  <h1 class="serif">Pokloni s<br><em>vašim imenom.</em></h1>
+  <p>Toppersi za torte, okviri s posvetom, božićni ukrasi i 3D print. Svaki komad izrađujem ručno, samo za vas.</p>
+  <a class="btn" href="https://ig.me/m/bozanovic.katarina" target="_blank">Pošalji upit →</a>
+ </div>
+ <div class="stack rv">
+  <img class="s1" src="img/p05.jpg" alt="Okvir s imenom za bebu">
+  <img class="s2" src="img/p10.jpg" alt="Boce Ženim brata">
+  <img class="s3" src="img/p13.jpg" alt="Topper s imenom">
+ </div>
+</div>
+
+<div class="marq serif"><div>
+ <span>Toppersi za torte</span>✦<span>Okviri s posvetom</span>✦<span>Božićne kuglice</span>✦<span>Boce i svijeće</span>✦<span>3D print</span>✦
+ <span>Toppersi za torte</span>✦<span>Okviri s posvetom</span>✦<span>Božićne kuglice</span>✦<span>Boce i svijeće</span>✦<span>3D print</span>✦
+</div></div>
+
+<section>
+ <div class="t rv"><h2 class="serif">Moji <em>radovi</em></h2><p>Rođendani, vjenčanja, krštenja i Božić. Svaki poklon nosi nečije ime i nečiju priču.</p></div>
+ <div class="grid">
+  <figure class="rv"><img src="img/p07.jpg" alt=""><figcaption>Okvir za mladence</figcaption></figure>
+  <figure class="rv"><img src="img/p12.jpg" alt=""><figcaption>Kuglice s imenom</figcaption></figure>
+  <figure class="rv"><img src="img/p08.jpg" alt=""><figcaption>Topper Bride to Be</figcaption></figure>
+  <figure class="rv"><img src="img/p09.jpg" alt=""><figcaption>Svijeća s imenima</figcaption></figure>
+  <figure class="rv"><img src="img/p16.jpg" alt=""><figcaption>Gravirane kuglice</figcaption></figure>
+  <figure class="rv"><img src="img/p06.jpg" alt=""><figcaption>Kutija za Prvu pričest</figcaption></figure>
+  <figure class="rv"><img src="img/p01.jpg" alt=""><figcaption>Topper za 18. rođendan</figcaption></figure>
+  <figure class="rv"><img src="img/p19.jpg" alt=""><figcaption>Medenjaci s imenima</figcaption></figure>
  </div>
 </section>
 
-<section id="galerija" class="gal-bg">
- <div class="head rv"><div class="kick">Galerija</div><h2>Naši <em>radovi</em></h2></div>
- <div class="tabs">
-  <button class="on" data-f="all">Sve</button><button data-f="top">Toppersi za torte</button><button data-f="pok">Pokloni i okviri</button><button data-f="boz">Božić</button><button data-f="3d">3D print</button>
- </div>
- <div class="grid" id="grid"></div>
- 
-</section>
-
-<section id="prilike">
- <div class="head rv"><div class="kick">Za svaku priliku</div><h2>Poklon za <em>svaki trenutak</em></h2></div>
- <div class="occ">
-  <div class="oc rv" style="background:linear-gradient(135deg,#7a3d8f,#b56aa8)"><h3>Rođendani</h3><p>Personalizirane šalice, kutije i toppersi.</p><span>🎂</span></div>
-  <div class="oc rv" style="background:linear-gradient(135deg,#c9928c,#e6b9b0)"><h3>Vjenčanja</h3><p>Pozivnice, zahvalnice, gravirane čaše.</p><span>💍</span></div>
-  <div class="oc rv" style="background:linear-gradient(135deg,#8fa7c4,#c3d3e6)"><h3>Krštenja</h3><p>Uspomene za bebe i goste.</p><span>👶</span></div>
-  <div class="oc rv" style="background:linear-gradient(135deg,#5b2a6e,#8a4f7d)"><h3>Božić</h3><p>Kuglice s imenom i blagdanski ukrasi.</p><span>🎄</span></div>
-  <div class="oc rv" style="background:linear-gradient(135deg,#c4566f,#e58a9c)"><h3>Valentinovo</h3><p>Pokloni za nekog posebnog.</p><span>💜</span></div>
-  <div class="oc rv" style="background:linear-gradient(135deg,#a68a5b,#d2b989)"><h3>Za firme</h3><p>Pokloni s logom za klijente i tim.</p><span>💼</span></div>
- </div>
-</section>
-
-<section id="narudzba" style="background:var(--blush2)">
- <div class="head rv"><div class="kick">Kako naručiti</div><h2>Jednostavno u <em>3 koraka</em></h2></div>
+<section style="padding-top:0">
+ <div class="t rv"><h2 class="serif">Kako <em>naručiti</em></h2></div>
  <div class="steps">
-  <div class="step rv"><div class="n">1</div><h3>Odaberite proizvod</h3><p>Pogledajte galeriju ili nam opišite svoju ideju.</p></div>
-  <div class="step rv"><div class="n">2</div><h3>Pošaljite detalje</h3><p>Ime, tekst, sliku ili datum. Sve što želite na poklonu.</p></div>
-  <div class="step rv"><div class="n">3</div><h3>Izrađujemo s ljubavlju</h3><p>Javimo se s prijedlogom, izradimo i šaljemo na vašu adresu.</p></div>
+  <div class="rv"><b>01</b><h3>Pošaljite poruku</h3><p>Recite mi što trebate i za koju priliku.</p></div>
+  <div class="rv"><b>02</b><h3>Dogovorimo detalje</h3><p>Ime, datum, boje. Pošaljem vam prijedlog.</p></div>
+  <div class="rv"><b>03</b><h3>Izradim s ljubavlju</h3><p>Vaš poklon stiže gotov i spreman za darivanje.</p></div>
  </div>
 </section>
 
-<section id="upit">
- <div class="form-wrap rv">
-  <div class="side">
-   <div class="kick">Upit i narudžba</div>
-   <h2>Recite nam što <em>zamišljate</em></h2>
-   <p>Pošaljite upit i javit ćemo vam se s prijedlogom i cijenom.</p>
-   <div class="ct">
-    <a href="https://www.instagram.com/bozanovic.katarina/" target="_blank"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg>@bozanovic.katarina</a>
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Vaš broj telefona</a>
-    <a href="#"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Vaš grad · dostava u cijelu Hrvatsku</a>
-   </div>
-  </div>
-  <form id="f">
-   <div><label>Ime i prezime</label><input required placeholder="Ana Anić"></div>
-   <div><label>Mobitel ili email</label><input required placeholder="091 ... ili ana@..."></div>
-   <div><label>Proizvod</label><select><option>Topper za tortu</option><option>Okvir s imenima</option><option>Božićni ukrasi / kuglice</option><option>Boce, svijeće, kutije</option><option>3D print</option><option>Nešto drugo</option></select></div>
-   <div><label>Do kada vam treba?</label><input type="date"></div>
-   <div class="full"><label>Tekst za personalizaciju</label><input placeholder="npr. ime, datum, posveta..."></div>
-   <div class="full"><label>Slika (neobavezno)</label><input type="file" accept="image/*"></div>
-   <div class="full"><label>Poruka</label><textarea placeholder="Opišite svoju ideju..."></textarea></div>
-   <div class="full"><button class="btn p" style="border:0;cursor:pointer;width:100%">Pošalji upit 💜</button></div>
-   <div class="ok" id="ok">Hvala! 💜 Vaš upit je zaprimljen, javit ćemo vam se uskoro.<br><small style="font-weight:400">(probna verzija: upit se ne šalje)</small></div>
-  </form>
- </div>
-</section>
+<div class="cta rv">
+ <h2 class="serif">Imate <em>ideju?</em></h2>
+ <p>Napišite mi, zajedno ćemo napraviti nešto posebno.</p>
+ <a class="btn" href="https://ig.me/m/bozanovic.katarina" target="_blank">Pošalji poruku na Instagramu →</a>
+</div>
 
-<footer>
- <img src="logo.png" alt="">
- <div class="sl">Personalizirano · Kreativno · S ljubavlju</div>
- <p style="margin-top:8px"><a href="https://www.instagram.com/bozanovic.katarina/" target="_blank">Instagram @bozanovic.katarina</a></p>
- <small>© 2026 Print &amp; Cut · Izrada: WebSupport · websupportstudio.eu</small>
-</footer>
-<div id="lb" onclick="this.classList.remove('on')"><div><img alt=""><p></p></div></div>
-<a href="#upit" class="btn p float">Naruči 💜</a>
+<footer><span>© 2026 Print &amp; Cut · Personalizirano, kreativno, s ljubavlju</span><span>Izrada: WebSupport</span></footer>
 
 <script>
-const P=[["img/p01.jpg", "top", "Topper „18“ i ime"], ["img/p02.jpg", "top", "Print za tortu"], ["img/p03.jpg", "top", "Natpis za tortu"], ["img/p04.jpg", "pok", "Okvir „Pet ruku, jedno srce“"], ["img/p05.jpg", "pok", "Okvir s imenom za bebu"], ["img/p06.jpg", "pok", "Kutija za Prvu pričest"], ["img/p07.jpg", "pok", "Okvir za mladence"], ["img/p08.jpg", "top", "Topper „Bride to Be“"], ["img/p09.jpg", "pok", "Svijeća s imenima"], ["img/p10.jpg", "pok", "Boce „Ženim brata“"], ["img/p11.jpg", "boz", "Drveni ukrasi s imenima"], ["img/p12.jpg", "boz", "Kuglice sa slovom i imenom"], ["img/p13.jpg", "top", "Topper s imenom za krštenje"], ["img/p14.jpg", "boz", "Gravirane božićne kuglice"], ["img/p15.jpg", "top", "Zlatni topper i križ"], ["img/p16.jpg", "boz", "Kuglice s porukom"], ["img/p17.jpg", "boz", "Božićna dekoracija „Joy“"], ["img/p18.jpg", "3d", "3D print lampa"], ["img/p19.jpg", "boz", "Medenjaci s imenima"]];
-const g=document.getElementById('grid');
-g.innerHTML=P.map(p=>`<div class="item rv" data-c="${p[1]}"><img src="${p[0]}" alt="${p[2]}"><span class="cap">${p[2]}</span></div>`).join('');
-g.onclick=e=>{const it=e.target.closest('.item');if(!it)return;const lb=document.getElementById('lb');lb.querySelector('img').src=it.querySelector('img').src;lb.querySelector('p').textContent=it.querySelector('.cap').textContent;lb.classList.add('on')};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.item').forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.c!==b.dataset.f))});
-document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 </body>
